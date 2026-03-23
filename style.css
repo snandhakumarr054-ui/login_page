@@ -1,0 +1,279 @@
+/* ── Reset ── */
+body {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  background-color: #f4f7fc;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* ── Layout ── */
+#main {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+}
+
+/* ── Animated background panel ── */
+#blackbox {
+  position: fixed;
+  height: 100vh;
+  width: 100vw;
+  left: -50%;
+  background-color: #9db7e4;
+  transform: skewX(-10deg);
+  z-index: 1;
+}
+
+@keyframes bbox {
+  25% { transform: skewX(0deg); left: 0%; }
+  100% { left: 50%; }
+}
+@keyframes pbox {
+  25% { transform: skewX(0deg); left: 0%; }
+  100% { left: 50%; }
+}
+.animate-bbox { animation: bbox 0.7s forwards; }
+.animate-pbox { animation: pbox 0.5s alternate-reverse; }
+
+/* ── Form panels (desktop) ── */
+#boxsign,
+#boxlogin {
+  height: 100%;
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 0;
+}
+
+/* ── Form cards ── */
+#signup {
+  height: 500px;
+  width: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  background-color: #ffffff;
+  filter: drop-shadow(2px 2px 2px rgb(71, 71, 71));
+  box-shadow: inset 2px 2px 2px rgb(233, 230, 230);
+}
+
+#login {
+  height: 450px;
+  width: 380px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: inset 2px 2px 2px rgb(233, 230, 230);
+  filter: drop-shadow(2px 2px 2px rgb(71, 71, 71));
+}
+
+/* ── Field group: label above input ── */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  width: 100%;
+}
+.field-group label {
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #374151;
+}
+
+/* ── Inputs ── */
+input {
+  border-radius: 4px;
+  height: 32px;
+  width: 100%;
+  max-width: 240px;
+  border: none;
+  box-shadow: inset #D1D5DB 1px 1px 2px;
+  color: #6b7280;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+input::placeholder {
+  color: rgb(166, 162, 162);
+  padding-left: 2px;
+}
+
+/* ── Button ── */
+button {
+  height: 34px;
+  width: 90px;
+  border: none;
+  border-radius: 5px;
+  background-color: #1d4ed8;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 4px;
+}
+button:hover { background-color: #496fd6; }
+
+p { color: #111827; margin: 8px 0 4px; }
+a { color: #2563eb; }
+
+/* ── Welcome text panels ── */
+#win {
+  position: fixed;
+  left: 30px;
+  top: 200px;
+  z-index: 2;
+  pointer-events: none;
+}
+#wup {
+  position: fixed;
+  right: -800px;
+  top: 200px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#win > h1, #wup > h1 {
+  color: whitesmoke;
+  font-family: cursive;
+}
+#win > h1  { font-size: 50px; padding-left: 40px; }
+#wup > h1  { font-size: 44px; }
+#win > p, #wup > p {
+  color: #d5d8df;
+  font-size: 30px;
+  font-family: cursive;
+  padding-left: 60px;
+}
+
+/* ── Welcome text animations ── */
+@keyframes in    { from { left: -800px; } to { left: 30px; } }
+@keyframes inre  { from { left: 30px; }  to { left: -800px; } }
+@keyframes up    { from { right: -800px; } to { right: 20px; } }
+@keyframes upre  { from { right: 20px; }  to { right: -800px; } }
+
+.inn  { animation: in   0.7s forwards; }
+.rein { animation: inre 0.7s forwards; }
+.upp  { animation: up   0.7s forwards; }
+.reup { animation: upre 0.7s forwards; }
+
+/* ── Mobile tab switcher (hidden on desktop) ── */
+#mobile-tabs {
+  display: none;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+══════════════════════════════════════════ */
+
+/* ── Tablet (≤ 900px): stack vertically, hide animated text ── */
+@media (max-width: 900px) {
+  #main {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  #blackbox { display: none; }
+  #win, #wup { display: none; }
+
+  #mobile-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 16px 0;
+    background: #f4f7fc;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .tab-btn {
+    flex: 1;
+    max-width: 160px;
+    height: 40px;
+    border: 2px solid #1d4ed8;
+    border-radius: 8px;
+    background: transparent;
+    color: #1d4ed8;
+    font-size: 15px;
+    font-family: 'Times New Roman', Times, serif;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    width: auto;
+  }
+  .tab-btn.active,
+  .tab-btn:hover {
+    background: #1d4ed8;
+    color: #fff;
+  }
+
+  #boxsign,
+  #boxlogin {
+    width: 100%;
+    height: auto;
+    padding: 24px 16px;
+    box-sizing: border-box;
+  }
+
+  /* On tablet/mobile, panels are shown/hidden via JS tab switching */
+  #boxsign.hidden,
+  #boxlogin.hidden {
+    display: none;
+  }
+
+  #signup,
+  #login {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    padding: 28px 24px;
+    box-sizing: border-box;
+  }
+
+  #signup form,
+  #login form {
+    width: 100%;
+  }
+
+  input {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* ── Mobile (≤ 480px): tighter padding ── */
+@media (max-width: 480px) {
+  #signup,
+  #login {
+    padding: 22px 16px;
+    border-radius: 10px;
+  }
+
+  #signup form h1,
+  #login form h1 {
+    font-size: 24px;
+  }
+
+  button {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .field-group {
+    margin-bottom: 14px;
+  }
+
+  input {
+    height: 36px;
+    font-size: 15px;
+  }
+}
